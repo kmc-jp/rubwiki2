@@ -6,6 +6,7 @@ require 'haml'
 require 'tmpdir'
 require 'sanitize'
 require 'kramdown'
+require 'kramdown-parser-gfm'
 require 'mime-types'
 require 'sinatra/base'
 require 'sinatra/reloader'
@@ -70,11 +71,18 @@ module RubWiki2
       end
 
       def markdown(data)
-        options = { git: @git, baseurl: url('/') }
+        options = { input: 'GFM', hard_wrap: false, git: @git, baseurl: url('/') }
         html = Kramdown::Document.new(data, options).to_html_custom
         sanitize_config = Sanitize::Config.merge(
           Sanitize::Config::RELAXED,
-          :attributes => {'a' => %w[href hreflang name rel target]}
+          elements: Sanitize::Config::RELAXED[:elements] + %w[input],
+          attributes: { 'a' => %w[href hreflang name rel target], 'input' => %w[type disabled checked] },
+          transformers: [lambda do |env|
+            next unless env[:node_name] == 'input'
+
+            node = env[:node]
+            node.unlink unless node['type'] == 'checkbox' && node.key?('disabled')
+          end]
         )
         return Sanitize.fragment(html, sanitize_config)
       end

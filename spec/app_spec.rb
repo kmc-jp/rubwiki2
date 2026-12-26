@@ -19,6 +19,18 @@ RSpec.describe RubWiki2::App, type: :feature do
         # Welcome to the wiki
 
         This page contains **bold text** and a [link](https://example.com/).
+
+        [Welcome]() and [root link](/Welcome).
+
+        ## 日本語
+
+        A soft line
+        break and some ~~old text~~.
+
+        - [x] Done
+        - [ ] Pending
+
+        <input type="text" disabled><input type="checkbox">
       MARKDOWN
       system('git', '-C', path, 'add', 'Welcome.md', exception: true)
       system('git', '-C', path,
@@ -42,6 +54,21 @@ RSpec.describe RubWiki2::App, type: :feature do
       expect(page).to have_css('h1#welcome-to-the-wiki', text: 'Welcome to the wiki')
       expect(page).to have_css('p strong', text: 'bold text')
       expect(page).to have_link('link', href: 'https://example.com/')
+      expect(page).to have_link('Welcome', href: 'http://www.example.com/Welcome')
+      expect(page).to have_link('root link', href: 'http://www.example.com/Welcome')
+    end
+  end
+
+  it 'renders GFM heading IDs, strikethrough, and disabled task checkboxes' do
+    visit '/Welcome'
+
+    within '#content-html' do
+      expect(page).to have_css('h2[id="日本語"]', text: '日本語')
+      expect(page).to have_css('p del', text: 'old text')
+      expect(page).to have_no_css('p br')
+      expect(page).to have_css('li input[type="checkbox"][disabled][checked]', count: 1)
+      expect(page).to have_css('li input[type="checkbox"][disabled]:not([checked])', count: 1)
+      expect(page).to have_css('input', count: 2)
     end
   end
 
