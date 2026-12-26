@@ -44,4 +44,12 @@ RSpec.describe RubWiki2::App, type: :feature do
       expect(page).to have_link('link', href: 'https://example.com/')
     end
   end
+
+  it 'serves the stylesheet as CSS' do
+    visit '/css/style.css'
+
+    expect(page.status_code).to eq(200)
+    expect(page.response_headers['content-type']).to include('text/css')
+    expect(page.body).to eq(File.read(File.join(app.public_folder, 'css/style.css')))
+  end
 end
