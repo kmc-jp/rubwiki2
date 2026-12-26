@@ -1,28 +1,7 @@
-@mixin box {
-    display: box;
-    display: -moz-box;
-    display: -webkit-box;
-    display: flex;
-}
-
-@mixin box-sizing {
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-}
-
-@mixin box-flex {
-    -webkit-box-flex: 1;
-    -moz-box-flex: 1;
-    box-flex: 1;
-    flex: 1;
-}
-
-@mixin border {
-    @include box-sizing;
-    border-style: solid;
-    border-width: 1px;
-    border-color: silver;
+:root {
+    --page-padding: 7px;
+    --nav-width: 150px;
+    --tab-height: 32px;
 }
 
 html {
@@ -32,26 +11,26 @@ html {
 }
 
 div.border {
-    @include border;
+    box-sizing: border-box;
+    border: 1px solid silver;
     background-color: white;
     margin: 0;
     padding: 0;
 }
 
 div.tab-border {
-    @include border;
+    box-sizing: border-box;
+    border: 1px solid silver;
     border-width: 0 1px 1px 1px;
     background-color: white;
     margin: 0;
     padding: 0;
 }
 
-$padding: 7px;
-
 @media screen and (max-width:640px) {
     body {
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
     }
 
     div#left-container {
@@ -61,7 +40,6 @@ $padding: 7px;
 
     div#right-container {
         margin: 0;
-        pading: 0;
     }
 
     div#logo {
@@ -69,24 +47,25 @@ $padding: 7px;
     }
 
     div#nav {
-        @include box-sizing;
-        $height: 32px;
-        height: $height + $padding * 2;
+        box-sizing: border-box;
+        --nav-height: 32px;
+        height: calc(var(--nav-height) + 2 * var(--page-padding));
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
 
         ul {
-            @include box;
-            height: $height;
+            display: flex;
+            height: var(--nav-height);
             width: 100%;
             margin: 0;
             padding: 0;
         }
 
         li {
-            @include border;
-            @include box-flex;
-            height: $height;
+            box-sizing: border-box;
+            border: 1px solid silver;
+            flex: 1;
+            height: var(--nav-height);
             width: 70px;
             margin: 0;
             padding: 0;
@@ -99,12 +78,12 @@ $padding: 7px;
         }
 
         a {
-            height: $height;
+            height: var(--nav-height);
             margin: 0;
             padding: 0;
             display: block;
             text-align: center;
-            line-height: $height;
+            line-height: var(--nav-height);
             color: black;
             text-decoration: none;
         }
@@ -116,17 +95,17 @@ $padding: 7px;
 
     div#search {
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
 
         form {
             margin: 0;
-            padding: $padding;
+            padding: var(--page-padding);
         }
 
         input.text {
-            @include box-sizing;
+            box-sizing: border-box;
             width: 100%;
-            margin: 0 0 $padding 0;
+            margin: 0 0 var(--page-padding) 0;
         }
 
         input.buttom {
@@ -136,31 +115,31 @@ $padding: 7px;
 
     div#content {
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
     }
 
     div#tab {
-        $height: 32px;
-        height: $height;
+        height: var(--tab-height);
         margin: 0;
         padding: 0;
 
         a {
-            height: $height;
+            height: var(--tab-height);
             width: 100%;
             margin: 0;
             padding: 0;
             display: block;
             text-align: center;
-            line-height: $height;
+            line-height: var(--tab-height);
             color: black;
             text-decoration: none;
         }
 
         ul {
-            @include box;
-            @include border;
-            height: $height;
+            display: flex;
+            box-sizing: border-box;
+            border: 1px solid silver;
+            height: var(--tab-height);
             width: 100%;
             margin: 0;
             padding: 0;
@@ -168,9 +147,10 @@ $padding: 7px;
         }
 
         li {
-            @include border;
-            @include box-flex;
-            height: $height;
+            box-sizing: border-box;
+            border: 1px solid silver;
+            flex: 1;
+            height: var(--tab-height);
             width: 70px;
             margin: 0;
             padding: 0;
@@ -198,33 +178,31 @@ $padding: 7px;
 }
 
 @media screen and (min-width:641px) {
-    $nav-width: 150px;
-
     body {
-        @include box;
-        @include box-sizing;
+        display: flex;
+        box-sizing: border-box;
         width: 100%;
         margin: 0;
-        padding: 7px;
+        padding: var(--page-padding);
     }
 
     div#left-container {
-        width: $nav-width + $padding * 2;
+        width: calc(var(--nav-width) + 2 * var(--page-padding));
         margin: 0;
         padding: 0;
     }
 
     div#logo {
-        width: $nav-width;
+        width: var(--nav-width);
         height: 74px;
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
     }
 
     div#nav {
-        width: $nav-width;
+        width: var(--nav-width);
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
 
         ul {
             list-style-type: square;
@@ -234,48 +212,48 @@ $padding: 7px;
     }
 
     div#search {
-        width: $nav-width;
+        width: var(--nav-width);
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
 
         form {
             margin: 0;
-            padding: $padding;
+            padding: var(--page-padding);
         }
 
         input.text {
-            @include box-sizing;
+            box-sizing: border-box;
             width: 100%;
-            margin: 0 0 7px 0;
+            margin: 0 0 var(--page-padding) 0;
         }
     }
 
     div#right-container {
-        @include box-flex;
+        flex: 1;
     }
 
     div#tab {
-        $height: 32px;
-        height: $height;
+        height: var(--tab-height);
         margin: 0;
         padding: 0;
 
         a {
-            height: $height;
+            height: var(--tab-height);
             width: 70px;
             margin: 0;
             padding: 0;
             display: block;
             text-align: center;
-            line-height: $height;
+            line-height: var(--tab-height);
             color: black;
             text-decoration: none;
         }
 
         ul {
-            @include box;
-            @include border;
-            height: $height;
+            display: flex;
+            box-sizing: border-box;
+            border: 1px solid silver;
+            height: var(--tab-height);
             width: 100%;
             margin: 0;
             padding: 0;
@@ -283,8 +261,9 @@ $padding: 7px;
         }
 
         li {
-            @include border;
-            height: $height;
+            box-sizing: border-box;
+            border: 1px solid silver;
+            height: var(--tab-height);
             width: 70px;
             margin: 0;
             padding: 0;
@@ -306,19 +285,20 @@ $padding: 7px;
         }
 
         li.dummy {
-            @include box-flex;
+            flex: 1;
             border-width: 0 0 1px 0;
         }
     }
 
     div#content {
         margin: 0;
-        padding: $padding;
+        padding: var(--page-padding);
     }
 }
 
 div#content-html {
-    @include border;
+    box-sizing: border-box;
+    border: 1px solid silver;
     border-color: white;
     margin: 0;
     padding: 0 30px;
@@ -365,19 +345,22 @@ div#content-html {
     }
 
     pre {
-        @include border;
+        box-sizing: border-box;
+        border: 1px solid silver;
         padding: 10px;
         background-color: ghostwhite;
         overflow: auto;
     }
 
     table {
-        @include border;
+        box-sizing: border-box;
+        border: 1px solid silver;
         margin: 15px 0;
         border-collapse: collapse;
         tr {
             th {
-                @include border;
+                box-sizing: border-box;
+                border: 1px solid silver;
                 padding: 4px;
                 background-color: lavender;
             }
@@ -395,7 +378,8 @@ div#content-html {
             }
 
             td {
-                @include border;
+                box-sizing: border-box;
+                border: 1px solid silver;
                 padding: 4px;
                 background-color: ghostwhite;
             }

@@ -3,7 +3,6 @@
 require 'uri'
 require 'nkf'
 require 'haml'
-require 'sassc'
 require 'tmpdir'
 require 'sanitize'
 require 'kramdown'
@@ -120,10 +119,6 @@ module RubWiki2
 
     before do
       @git = Git.new(settings.git_repo_path)
-    end
-
-    get '/css/style.css' do
-      scss(:style)
     end
 
     get '' do
