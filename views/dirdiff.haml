@@ -6,23 +6,6 @@
   %h1
     %a{href: url(uripath) }= uripath
   - if File.extname(path) == '.md'
-    %pre
-      - patch.each_hunk do |hunk|
-        %code{ class: 'diff-header' }
-          &nbsp;&nbsp;
-          = hunk.header.force_encoding(Encoding::UTF_8).scrub
-        - hunk.each_line do |line|
-          - if line.addition?
-            %code{ class: 'diff-addition' }
-              +&nbsp;
-              = line.content.force_encoding(Encoding::UTF_8).scrub
-          - elsif line.deletion?
-            %code{ class: 'diff-deletion' }
-              \-&nbsp;
-              = line.content.force_encoding(Encoding::UTF_8).scrub
-          - elsif line.context?
-            %code<
-              &nbsp;&nbsp;
-              = line.content.force_encoding(Encoding::UTF_8).scrub
+    !~ haml(:diff_patch, locals: { patch: patch })
   - else
     Markdown のファイルではありません

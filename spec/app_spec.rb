@@ -72,6 +72,36 @@ RSpec.describe RubWiki2::App, type: :feature do
     end
   end
 
+  it 'renders one row per diff line in page and directory views' do
+    path = app.settings.git_repo_path
+    file = File.join(path, 'Welcome.md')
+    repo = Rugged::Repository.new(path)
+    changes = [
+      ['Prepare diff', "  日本語\nold <b>\n\nbefore"],
+      ['Update page', "  日本語\nnew & <b>\n\nafter"]
+    ]
+    from, to = changes.map do |message, content|
+      File.write(file, content)
+      system('git', '-C', path,
+             '-c', 'user.name=Test Author', '-c', 'user.email=test@example.com',
+             'commit', '--quiet', '--no-gpg-sign', '-am', message, exception: true)
+      repo.head.target.tree.oid
+    end
+
+    request = Rack::MockRequest.new(app)
+    ['/', '/Welcome'].each do |route|
+      uri = "#{route}?diff&from=#{from}&to=#{to}"
+      response = request.get(uri, 'REQUEST_URI' => uri)
+
+      expect(response.status).to eq(200)
+      diff = Nokogiri::HTML(response.body).at_css('#content-html pre')
+      expect(diff.text).to eq("  @@ -1,4 +1,4 @@\n    日本語\n- old <b>\n+ new & <b>\n  \n- before\n+ after\n")
+      expect(diff.css('code.diff-addition').map(&:text)).to eq(["+ new & <b>\n", "+ after\n"])
+      expect(diff.css('code.diff-deletion').map(&:text)).to eq(["- old <b>\n", "- before\n"])
+      expect(diff.css('b')).to be_empty
+    end
+  end
+
   it 'serves the stylesheet as CSS' do
     visit '/css/style.css'
 

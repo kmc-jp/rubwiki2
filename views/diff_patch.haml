@@ -1,0 +1,11 @@
+%pre
+  - patch.each_hunk do |hunk|
+    %code.diff-header>= "  #{hunk.header.force_encoding(Encoding::UTF_8).scrub.chomp}\n"
+    - hunk.each_line do |line|
+      - case line.line_origin
+      - when :addition
+        %code.diff-addition>= "+ #{line.content.force_encoding(Encoding::UTF_8).scrub.chomp}\n"
+      - when :deletion
+        %code.diff-deletion>= "- #{line.content.force_encoding(Encoding::UTF_8).scrub.chomp}\n"
+      - when :context
+        %code>= "  #{line.content.force_encoding(Encoding::UTF_8).scrub.chomp}\n"
